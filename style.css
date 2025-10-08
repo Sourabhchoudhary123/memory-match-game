@@ -1,0 +1,146 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    background: rgb(193, 157, 169);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.container {
+    background: linear-gradient(to right,
+            rgba(90, 300, 20, 0.5),
+            rgb(165, 100, 100));
+
+    border-radius: 20px;
+    box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+#heading-container {
+    text-align: center;
+    line-height: 40px;
+}
+
+.rest-container {
+    display: flex;
+    justify-content: space-evenly;
+    margin: 10px;
+}
+
+.game-restart {
+    padding: 10px;
+    border-radius: 5px;
+    background: rgb(13, 54, 240);
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 10px;
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.4);
+}
+
+.move {
+    padding: 10px 20px;
+    border-radius: 25px;
+    border: 1px solid #ccc;
+}
+
+.game-restart:hover {
+    font-size: 18px;
+    color: green;
+    font-family: Georgia, Times, "Times New Roman", serif;
+}
+
+.cards-container {
+    display: grid;
+    grid-template-columns: 200px 200px 200px 200px;
+    grid-gap: 20px 10px;
+    margin: 40px 30px;
+    text-align: center;
+}
+
+.card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    cursor: pointer;
+}
+
+.card-front {
+    position: absolute;
+    border-radius: 10px;
+    top: 0;
+    left: 0;
+    height: 200px;
+    width: 200px;
+    backface-visibility: hidden;
+}
+
+.card-back {
+    height: 200px;
+    width: 200px;
+    transform: rotateY(90deg);
+    transition: all ease-in 0.25;
+    backface-visibility: hidden;
+}
+
+#win {
+    text-align: center;
+    font-size: 24px;
+    margin: 20px;
+    color: rgb(0, 255, 8);
+}
+
+/*fliped class using javaScript */
+
+.fliped .card-back {
+    transition: all ease-in 025s;
+    transition-delay: 0.25s;
+}
+
+.card-front {
+    transform: rotateY(0deg);
+    transition-delay: 0.25s;
+}
+
+.card.fliped {
+    /* Change the card container's rotation when 'fliped' class is present */
+    transform: rotateY(180deg);
+}
+
+.card-back {
+    /* The back image should start at 0deg so it's visible (this overwrites your 90deg start) */
+    transform: rotateY(0deg);
+}
+
+.card-back {
+    /* The front image should start rotated 180deg so it's hidden */
+    transform: rotateY(180deg);
+}
+
+/* 1. Add this to the .card class to enable 3D perspective for the flip */
+.card {
+    /* ... existing styles ... */
+    perspective: 1000px;
+    /* Gives the 3D effect */
+    transform-style: preserve-3d;
+    /* Key for 3D flip */
+    transition: transform 0.6s;
+    /* The time the flip takes */
+}
+
+/* This only changes the card-back's transition timing, not its rotation */
+.fliped .card-front {
+    transition: all ease-in 025s;
+    transition-delay: 0.25s;
+}
+
+/* 2. Add these rules to define how faces are hidden/shown */
